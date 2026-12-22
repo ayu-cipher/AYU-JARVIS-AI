@@ -526,7 +526,7 @@ private fun TelemetryChip(
     tint: Color,
     onClick: (() -> Unit)? = null
 ) {
-    val base = Surface(
+    Surface(
         shape = RoundedCornerShape(50),
         color = JarvisSurfaceElevated,
         border = BorderStroke(1.dp, tint.copy(alpha = 0.35f)),
@@ -541,7 +541,6 @@ private fun TelemetryChip(
             Text(label, style = MaterialTheme.typography.labelSmall, color = tint)
         }
     }
-    base
 }
 
 @Composable

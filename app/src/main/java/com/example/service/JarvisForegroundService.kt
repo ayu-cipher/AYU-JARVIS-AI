@@ -86,18 +86,26 @@ class JarvisForegroundService : Service() {
             else -> {
                 val status = intent?.getStringExtra(EXTRA_STATUS) ?: "Listening for wake word"
                 val notification = buildNotification(isPaused = false, subtitle = status)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    startForeground(
-                        NOTIFICATION_ID,
-                        notification,
-                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        startForeground(
+                            NOTIFICATION_ID,
+                            notification,
+                            ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                        )
+                    } else {
+                        startForeground(NOTIFICATION_ID, notification)
+                    }
+                    ServiceStateBus.update(
+                        ServiceSnapshot(isRunning = true, isPaused = false, statusText = status)
                     )
-                } else {
-                    startForeground(NOTIFICATION_ID, notification)
+                } catch (_: SecurityException) {
+                    ServiceStateBus.update(
+                        ServiceSnapshot(isRunning = false, statusText = "Microphone permission required")
+                    )
+                    ServiceStateBus.emitCommand(ACTION_STOP)
+                    stopSelf()
                 }
-                ServiceStateBus.update(
-                    ServiceSnapshot(isRunning = true, isPaused = false, statusText = status)
-                )
             }
         }
         return START_NOT_STICKY
@@ -153,7 +161,7 @@ class JarvisForegroundService : Service() {
         }
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_stat_jarvis)
             .setContentTitle(title)
             .setContentText(subtitle)
             .setOngoing(true)
