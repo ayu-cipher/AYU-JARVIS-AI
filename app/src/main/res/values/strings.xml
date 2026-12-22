@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">JARVIS AI</string>
+    <string name="brand_credit">Developed by AYU CIPHER</string>
+    <string name="brand_subtitle">MADE BY AYU</string>
+    <string name="accessibility_service_label">JARVIS AI Navigation Helper</string>
+    <string name="accessibility_service_description">Optional helper used only when you ask JARVIS AI to press Back, Home, or Recent Apps. Does not read screen text, collect passwords, or monitor other apps.</string>
+    <string name="notification_channel_name">JARVIS Listening Service</string>
+    <string name="notification_channel_desc">Shows when JARVIS AI microphone listening is active.</string>
+    <string name="notif_listening_title">JARVIS AI is listening</string>
+    <string name="notif_paused_title">JARVIS AI paused</string>
+    <string name="notif_action_pause">Pause</string>
+    <string name="notif_action_resume">Resume</string>
+    <string name="notif_action_stop">Stop</string>
+    <string name="api_billing_notice">API usage uses your personal Google Gemini API key and may incur charges or be subject to Google AI usage quotas and rate limits. Your key is encrypted locally using Android Keystore and never sent anywhere except Google Gemini servers.</string>
+</resources>
